@@ -1,0 +1,129 @@
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-height);
+  background: var(--bg-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  z-index: 200;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  gap: 8px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 160px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  letter-spacing: .3px;
+}
+
+.searchBox {
+  flex: 1;
+  max-width: 360px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.13);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  transition: background var(--transition-fast);
+}
+.searchBox:focus-within { background: rgba(255,255,255,.20); }
+.searchInput {
+  flex: 1;
+  height: 36px;
+  background: transparent;
+  border: none;
+  padding: 0 10px 0 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #fff;
+  outline: none;
+}
+.searchInput::placeholder { color: rgba(255,255,255,.55); }
+.searchBtn {
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  border: none;
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+.searchBtn:hover { background: rgba(255,255,255,.30); }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  color: rgba(255,255,255,.85);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+.iconBtn:hover { background: rgba(255,255,255,.15); color: #fff; }
+
+.badgeWrap { position: relative; }
+.badge {
+  position: absolute;
+  top: 0; right: 0;
+  min-width: 16px;
+  height: 16px;
+  background: var(--color-error);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  pointer-events: none;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 599px) {
+  .searchBox { display: none; }
+  .left { min-width: unset; }
+}
